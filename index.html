@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 Bachelor Party Wheel - Win or Lose</title>
+<style>
+body{font-family:Arial,sans-serif;background:#1f2937;color:#fff;text-align:center;margin:0;padding:30px}
+h1{margin-bottom:20px}
+.pointer{width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:30px solid #fff;margin:0 auto -10px;position:relative}
+#wheel{width:360px;height:360px;border-radius:50%;margin:0 auto;background:conic-gradient(#ff6b6b 0 120deg,#4ecdc4 120deg 240deg,#ffd166 240deg 360deg);border:8px solid #fff;transition:transform 5s cubic-bezier(.2,.8,.2,1);position:relative}
+.label{position:absolute;font-weight:bold;color:#111;width:120px;text-align:center}
+.l1{top:35px;left:120px}.l2{left:20px;bottom:60px}.l3{right:10px;bottom:55px}
+button{margin-top:25px;padding:15px 40px;font-size:20px;border:none;border-radius:30px;background:#fff;color:#111;cursor:pointer}
+button:disabled{opacity:.6}
+#resultBox{margin:30px auto 0;background:#fff;color:#111;max-width:420px;border-radius:15px;padding:18px}
+#result{min-height:90px}
+.confetti{position:fixed;width:10px;height:10px;top:-20px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<h1>🎉 Bachelor Party Wheel – Win or Lose 🍻</h1>
+<div class="pointer"></div>
+
+<div id="wheel">
+<div class="label l1">💋<br>Kiss the Groom</div>
+<div class="label l2">💋<br>Kiss the Groom's Mates</div>
+<div class="label l3">🍺<br>BUY THE GROOM A<br>DRINK / SHOT / BEER</div>
+</div>
+
+<button id="spinBtn" onclick="spin()">🎯 SPIN THE WHEEL</button>
+
+<div id="resultBox">
+<h2>🏆 RESULT</h2>
+<div id="result">Press <b>SPIN</b> to begin!</div>
+</div>
+
+<script>
+let totalRotation=0;
+
+function confetti(){
+ const colors=['#ff6b6b','#4ecdc4','#ffd166','#ffffff'];
+ for(let i=0;i<120;i++){
+   const c=document.createElement('div');
+   c.className='confetti';
+   c.style.left=Math.random()*100+'vw';
+   c.style.background=colors[Math.floor(Math.random()*colors.length)];
+   c.style.animationDelay=(Math.random()*0.4)+'s';
+   document.body.appendChild(c);
+   setTimeout(()=>c.remove(),3200);
+ }
+}
+
+function spin(){
+ const wheel=document.getElementById('wheel');
+ const result=document.getElementById('result');
+ const btn=document.getElementById('spinBtn');
+
+ btn.disabled=true;
+ result.innerHTML="🌀 <b>Spinning...</b>";
+
+ totalRotation += 360*6 + 300;
+ wheel.style.transform='rotate('+totalRotation+'deg)';
+
+ setTimeout(()=>{
+   result.innerHTML = `
+   <h2 style="margin:0;color:#d32f2f;">😢 OHH... YOU LOSE! 😢</h2>
+   <p style="font-size:22px;font-weight:bold;margin:16px 0 8px;">
+   🍺 Time to buy the Groom a Beer! 🍺
+   </p>
+   <p style="font-size:18px;margin:0;">
+   🍻 BUY THE GROOM A DRINK / SHOT / BEER 🍻
+   </p>`;
+   confetti();
+   btn.disabled=false;
+ },5000);
+}
+</script>
+</body>
+</html>
